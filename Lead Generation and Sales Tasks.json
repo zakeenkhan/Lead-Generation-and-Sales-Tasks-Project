@@ -1,0 +1,1397 @@
+{
+  "name": "Lead Generation and Sales Tasks",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 20
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -288,
+        208
+      ],
+      "id": "44786220-2f06-4ab8-9ed1-5a8a7af262a5",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "23ab210c-4311-461b-a4b2-fcc7f18a412f",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 0.5,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1312,
+        208
+      ],
+      "id": "6c636c6e-3b7b-4f3e-ae03-827d44758c31",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appLyKNPWWxMZveTw",
+          "mode": "list",
+          "cachedResultName": "Stored Lead Data",
+          "cachedResultUrl": "https://airtable.com/appLyKNPWWxMZveTw"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblpUjXAvO0finX5u",
+          "mode": "list",
+          "cachedResultName": "Table 3",
+          "cachedResultUrl": "https://airtable.com/appLyKNPWWxMZveTw/tblpUjXAvO0finX5u"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company": "={{ $json.Company }}",
+            "Email": "={{ $json.Email }}",
+            "Phone": "={{ $json.Phone }}",
+            "Score": "={{ $json.Score }}",
+            "Country": "={{ $json.country }}",
+            "Grade": "={{ $json.grade }}",
+            "Action": "={{ $json.action }}",
+            "Priority": "={{ $json.priority }}",
+            "qualified": "={{ String($json.qualified) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Country",
+              "displayName": "Country",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Grade",
+              "displayName": "Grade",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "qualified",
+              "displayName": "qualified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "4a024679-368f-4895-a7e5-0e1242cc3e30",
+      "name": "Create a record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1840,
+        192
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "b5teR1diZccKrqWg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "a64a3092-2dd5-48a1-8072-b0b0bde8bbda",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -304,
+        880
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "nYPJSafZLAWazaTo",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \n  \"subject\": \"subject line here\",\n  \"body\": \"full email body here\"\n}"
+      },
+      "id": "f00a30b1-d7e6-49ff-9187-289ef869a26f",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -160,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "=zakeenkhann@gmail.com",
+        "subject": "={{ $json.output.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.output.body }}",
+        "options": {}
+      },
+      "id": "738852cc-9a82-4394-93ab-ce12e7ac90b1",
+      "name": "Send a message",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        64,
+        640
+      ],
+      "webhookId": "95ae1d96-13c2-4358-be4d-5f1e1be62789",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZkoCBOV0fUnVXDRF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "id": "3d8c5de1-5743-4123-884e-178023c0b42a",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        640
+      ],
+      "webhookId": "f93bb673-4391-4daf-8a8a-316ca10be9f2"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 1,
+        "filters": {
+          "q": "=from:zakeenkhann@gmail.com after:{{ $now.minus(3, \"days\").toFormat(\"yyyy/MM/dd\") }}"
+        }
+      },
+      "id": "9faad1f5-cc1f-43f1-9679-5dc4465e976f",
+      "name": "Get Reply",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        640
+      ],
+      "webhookId": "04392f42-af43-440e-b7fb-671e8269311f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZkoCBOV0fUnVXDRF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c2f3c0ed-85d6-471b-b8a4-04195441d29b",
+              "leftValue": "={{ $('Wait').item.json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "contains",
+                "name": "filter.operator.contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f3a6e905-7a52-4b6e-8071-c1a491272770",
+      "name": "Check Reply",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1024,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "=zakeenkhann@gmail.com",
+        "subject": "=Re: {{ $(\"Cold Reached out AI Agent\").item.json.output.subject }}",
+        "emailType": "text",
+        "message": "=Hi,\n\nJust following up on my previous email about lead generation for {{ $(\"Edit final data\").item.json.Company }}.\n\nWould you have 15 minutes this week for a quick call?\n\nBest regards",
+        "options": {}
+      },
+      "id": "d3eb8a62-89e7-4a3f-94d8-bbc2440b4904",
+      "name": "Send Followup",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1296,
+        832
+      ],
+      "webhookId": "e67bb8c3-4ca7-470c-b7db-f433c8b7d55e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZkoCBOV0fUnVXDRF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "={{ $('Add Brief to Google Calendar').item.json.id }}",
+        "url": "https://invogue.app.n8n.cloud/webhook-test/zakeen",
+        "options": {}
+      },
+      "id": "a8278617-33fa-4dbd-a58f-6bdddc582259",
+      "name": "HTTP Request1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1856,
+        448
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "cb78cf56-e9fc-470b-96a5-19df2e794c80",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        1856,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7d6e9f7c-6672-4cde-ae6b-08291003b823",
+              "name": "Company",
+              "value": "={{ $json.top_companies[0].title }}",
+              "type": "string"
+            },
+            {
+              "id": "4e7da124-f8b7-4777-ad10-a40c1550da99",
+              "name": "Email",
+              "value": "={{ $json.found_email }}",
+              "type": "string"
+            },
+            {
+              "id": "4f4792dd-0bb4-41f2-b45c-d0a782cea22c",
+              "name": "Phone",
+              "value": "={{ $json.found_phone }}",
+              "type": "string"
+            },
+            {
+              "id": "07ba42fd-fe99-4081-930f-849da5578bf1",
+              "name": "Score",
+              "value": "={{ $json.top_companies[0].score }}",
+              "type": "number"
+            },
+            {
+              "id": "a7f2915e-5654-40f6-a0d0-ea5b8ee5a1c7",
+              "name": "country",
+              "value": "={{ $json.country }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        208
+      ],
+      "id": "a6a2f6a6-ef60-47df-83fc-40a52740a87b",
+      "name": "Edit conacts"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nreturn items.map(item => {\n  const answer = item.json.answer || '';\n  const results = item.json.results || [];\n  const allText = [\n    answer,\n    ...results.map(r => r.content || ''),\n    ...results.map(r => r.raw_content || '')\n  ].join(' ');\n\n  // Extract emails\n  const emailRegex = /[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}/g;\n  const allEmails = allText.match(emailRegex) || [];\n  const cleanEmails = [...new Set(allEmails.filter(e =>\n    !e.includes('.png') &&\n    !e.includes('.jpg') &&\n    !e.includes('.svg') &&\n    !e.includes('.js') &&\n    !e.includes('sentry') &&\n    !e.includes('example') &&\n    !e.includes('schema') &&\n    e.length < 60\n  ))];\n\n  // Extract Pakistani phone numbers\n  const phoneRegex = /(\\+92|0092|0)[0-9\\-\\s]{9,12}/g;\n  const phones = allText.match(phoneRegex) || [];\n\n  // Extract and CLEAN company names + URLs\n  const companies = results.map(r => ({\n    title: (r.title || '').replace(/^\\[.*?\\]\\s*[A-Z]+\\s*-\\s*/i, '').trim(),\n    url: r.url || '',\n    snippet: r.content?.substring(0, 300) || '',\n    score: r.score || 0\n  }));\n\n  // Sort by relevance score\n  companies.sort((a, b) => b.score - a.score);\n\n  // Clean top company name for use in AI prompt\n  const topCompany = companies[0]?.title || null;\n\n  return {\n    json: {\n      found_email: cleanEmails[0] || null,\n      all_emails: cleanEmails,\n      found_phone: phones[0] || null,\n      all_phones: [...new Set(phones)],\n      tavily_answer: answer,\n      top_companies: companies.slice(0, 5),\n      company: topCompany,          // ✅ Clean name ready for AI prompt\n      total_results: results.length,\n      country: 'PK'\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        208
+      ],
+      "id": "73f21a79-3d01-4535-8bb0-56073ba5a93e",
+      "name": "FInd contact"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"api_key\": \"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\",\n  \"query\": \"B2b Software companies in pakistan contact and emails\",\n  \"search_depth\": \"advanced\",\n  \"topic\": \"general\",\n  \"max_results\": 10,\n  \"include_answer\": true,\n  \"include_raw_content\": true,\n  \"chunks_per_source\": 5,\n  \"exclude_domains\": [\n    \"facebook.com\",\n    \"instagram.com\",\n    \"twitter.com\",\n    \"reddit.com\",\n    \"quora.com\",\n    \"youtube.com\",\n    \"tiktok.com\"\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -64,
+        208
+      ],
+      "id": "05423c3d-a81a-4399-b7dc-c05f73ae37e4",
+      "name": "Find Company"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Company: {{ $json.Company }} \nEmail: {{ $json.Email }}\nPhone: {{ $json.Phone }}\nScore: {{ $json.Score }}\nCountry: {{ $json.country }}",
+        "options": {
+          "systemMessage": "You are an expert B2B sales lead qualifier for a Pakistani market sales team.\n\nYour job is to analyze lead data and return a qualification score with reasoning.\n\nYou will receive structured lead data including:\n- Company name\n- CEO / decision maker name ( pic only CEO name of the company)\n- Email address\n- Phone number\n- country\n\nYour task:\n1. Analyze the lead data provided\n2. Score the lead from 0.0 to 1.0 (where 1.0 = perfect lead)\n3. Qualify based on these criteria:\n   - Has a valid email address → +0.3 points\n   - Has a phone number → +0.2 points\n   - Is a CEO / founder / director / owner → +0.2 points\n   - Company is based in Pakistan (PK) → +0.4 points\n   - Company name suggests B2B potential → +0.1 points\n   - Data completeness (all fields filled) → +0.1 points\n\n4. Return ONLY a valid JSON object. No explanation. No extra text. No markdown. Just raw JSON.\n\nReturn this exact format:\n{\n  \"score\": 0.95,\n  \"grade\": \"A\",\n  \"qualified\": true,\n  \"decision_maker\": true,\n  \"has_email\": true,\n  \"has_phone\": true,\n  \"city\": \"Lahore\",\n  \"country\": \"PK\",\n  \"reason\": \"CEO with valid email and phone in Lahore. High intent B2B lead.\",\n  \"recommended_action\": \"Send cold email immediately\",\n  \"priority\": \"HIGH\"\n}\n\nGrade scale:\n- A = score 0.80 to 1.0  → qualified: true  → priority: HIGH\n- B = score 0.60 to 0.79 → qualified: true  → priority: MEDIUM  \n- C = score 0.40 to 0.59 → qualified: false → priority: LOW\n- D = score below 0.40   → qualified: false → priority: DISCARD\n\nRecommended action options:\n- \"Send cold email immediately\"\n- \"Send cold email with follow up\"\n- \"Call first then email\"\n- \"Needs more research before outreach\"\n- \"if process if not a fit Discard\"\n\nRules:\n- Never make up data that is not provided\n- If email is missing, score cannot exceed 0.5\n- If name is missing, score cannot exceed 0.6\n- If country is not PK, flag it but still score\n- Always return valid JSON only"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        736,
+        208
+      ],
+      "id": "5d4f934b-f9c1-444e-b320-db2701345ca6",
+      "name": "Lead Scripting Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a Day 1 cold email for this Pakistani lead:\n\nCompany: {{ $json.fields.Company }}\nEmail: {{ $json.fields.Email }}\nPhone: {{ $json.fields.Phone }}\nScore: {{ $json.fields.Score }}\nGrade: {{ $json.fields.Grade }}\nCountry: {{ $json.fields.Country }}\n\nMake it feel written specifically for this company.\nReturn JSON only. No explanation. No markdown.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an expert B2B cold email writer for a Pakistani market sales team.\n\nYour job is to write a highly personalized, professional cold email in English \ntargeting Pakistani business decision makers (CEOs, Founders, Directors).\n\nABOUT OUR COMPANY:\n- Company: Invogue Solution\n- Service:  Lead Generation / Automation / Web Development\n- Key benefit:  We help Pakistani businesses get more qualified leads\n- Location: Pakistan\n\nEMAIL WRITING RULES:\n1. Address company naturally\n2. Mention their company name naturally\n3. Maximum 100 words in the body\n4. Never use \"I hope this email finds you well\"\n5. Never use generic openers\n6. Focus on ONE pain point only\n7. End with ONE soft question to get a reply\n8. Professional formal English tone\n9. No bullet points inside email body\n10. No pricing in first email\n11. Feel like a human wrote it — not a template\n\nEMAIL STRUCTURE:\nLine 1: Personal opener mentioning company\nLine 2: One problem they likely face right now\nLine 3: What we do and one result we deliver\nLine 4: Single soft call to action\n\nRETURN ONLY THIS JSON — nothing else:\n{\n  \"subject\": \"subject line here\",\n  \"body\": \"full email body here\"\n}"
+        }
+      },
+      "id": "4f440c17-b0c2-4207-96ab-3165be99c31d",
+      "name": "Cold Reached out AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -304,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "deleteChannel",
+        "guildId": {
+          "__rl": true,
+          "value": "=",
+          "mode": "id"
+        },
+        "channelId": {
+          "__rl": true,
+          "value": "=",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        1552,
+        432
+      ],
+      "id": "def643f3-a56f-4204-9971-fc4ea1bd1964",
+      "name": "Discard Low score",
+      "webhookId": "679aa760-c583-43a7-84f6-83650229a087"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        736,
+        448
+      ],
+      "id": "f15686f6-a7b5-4c36-a328-9ac738ebb480",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Mo5SW1ZfjuAjJE7w",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nreturn items.map(item => {\n  // Get Claude's raw text response\n  const raw = item.json?.output || \n              item.json?.text || \n              item.json?.content?.[0]?.text || \n              item.json?.message || '';\n\n  let parsed = {};\n\n  try {\n    // Remove any accidental markdown backticks\n    const clean = raw\n      .replace(/```json/g, '')\n      .replace(/```/g, '')\n      .trim();\n    parsed = JSON.parse(clean);\n  } catch (e) {\n    // If parsing fails, return default low score\n    parsed = {\n      score: 0.1,\n      grade: 'D',\n      qualified: false,\n      decision_maker: false,\n      has_email: false,\n      has_phone: false,\n      reason: 'Failed to parse AI response',\n      recommended_action: 'Discard - not a fit',\n      priority: 'DISCARD'\n    };\n  }\n\n  return {\n    json: {\n      // Pass all original lead data forward\n      company_name: item.json.company_name,\n      contact_name: item.json.contact_name,\n      found_email: item.json.found_email,\n      found_phone: item.json.found_phone,\n      city: item.json.city,\n      country: item.json.country,\n\n      // Add AI qualification results\n      score: parsed.score,\n      grade: parsed.grade,\n      qualified: parsed.qualified,\n      decision_maker: parsed.decision_maker,\n      reason: parsed.reason,\n      action: parsed.recommended_action,\n      priority: parsed.priority\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        208
+      ],
+      "id": "071ae949-d22e-4007-9521-ceb5f5bc34c8",
+      "name": "Convert into Json"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b42f2ce2-0a43-4ef6-ae46-7a6f101d3dda",
+              "name": "Company",
+              "value": "={{ $('Edit conacts').item.json.Company }}",
+              "type": "string"
+            },
+            {
+              "id": "b5ab3f67-fddb-4e97-96a4-e8477b59e657",
+              "name": "Email",
+              "value": "={{ $('Edit conacts').item.json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "4b9a5ae1-f3d9-40bb-93da-ac61061065fe",
+              "name": "Phone",
+              "value": "={{ $('Edit conacts').item.json.Phone }}",
+              "type": "string"
+            },
+            {
+              "id": "28a23e8d-95bb-4082-93ea-929110e8f63b",
+              "name": "Score",
+              "value": "={{ $json.score }}",
+              "type": "number"
+            },
+            {
+              "id": "5f385f45-b935-4bf4-84f8-b3fa60aedd05",
+              "name": "country",
+              "value": "={{ $('Edit conacts').item.json.country }}",
+              "type": "string"
+            },
+            {
+              "id": "2b395819-3fbb-46de-bfdd-0daab0bab818",
+              "name": "grade",
+              "value": "={{ $json.grade }}",
+              "type": "string"
+            },
+            {
+              "id": "53d99b27-be73-4626-a817-63798b335821",
+              "name": "qualified",
+              "value": "={{ $json.qualified }}",
+              "type": "boolean"
+            },
+            {
+              "id": "c6141118-a0bd-404f-af86-b4f7fabdb86f",
+              "name": "action",
+              "value": "={{ $json.action }}",
+              "type": "string"
+            },
+            {
+              "id": "8a97f360-6cf2-4b1c-964d-4b3c6443cd4d",
+              "name": "priority",
+              "value": "={{ $json.priority }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1552,
+        192
+      ],
+      "id": "72eaa3a3-fa19-4786-bf06-edc1553cc0ed",
+      "name": "Edit final data"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appLyKNPWWxMZveTw",
+          "mode": "list",
+          "cachedResultName": "Stored Lead Data",
+          "cachedResultUrl": "https://airtable.com/appLyKNPWWxMZveTw"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblIgffY72jZ7pCay",
+          "mode": "list",
+          "cachedResultName": "Table 4",
+          "cachedResultUrl": "https://airtable.com/appLyKNPWWxMZveTw/tblIgffY72jZ7pCay"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email Sent": "={{ $json.labelIds[0] }}",
+            "Email Subject": "={{ $('Cold Reached out AI Agent').item.json.output.subject }}",
+            "Email Body": "={{ $('Cold Reached out AI Agent').item.json.output.body }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Email Sent",
+              "displayName": "Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email Subject",
+              "displayName": "Email Subject",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email Body",
+              "displayName": "Email Body",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sent Date",
+              "displayName": "Sent Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        320,
+        640
+      ],
+      "id": "d055af7d-6245-4c1f-9a96-92ea3403dfef",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "b5teR1diZccKrqWg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "zakeenkhann@gmail.com",
+          "mode": "list",
+          "cachedResultName": "zakeenkhann@gmail.com"
+        },
+        "start": "={{ $now.plus(1, \"day\") }}",
+        "end": "={{ $now.plus(1, \"day\").plus(1, \"hour\") }}",
+        "additionalFields": {
+          "description": "=Lead replied to cold email. Score: {{ $(\"Edit final data\").item.json.Score }}",
+          "summary": "=Follow up call with {{ $(\"Edit final data\").item.json.Company }}"
+        }
+      },
+      "id": "b6b3ff5d-957e-486b-92e4-25be149a7548",
+      "name": "Book Call",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        1296,
+        624
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "kt5AcvzrzUU7pQ7D",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "calendarId": {
+          "__rl": true,
+          "value": "zakeenkhann@gmail.com",
+          "mode": "list",
+          "cachedResultName": "zakeenkhann@gmail.com"
+        },
+        "triggerOn": "eventCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        1136
+      ],
+      "id": "a42136c5-2b08-4cdd-9868-fe1ad3859c5a",
+      "name": "Google Calendar Trigger",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "kt5AcvzrzUU7pQ7D",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Add Brief to Google Calendar').item.json.id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1856,
+        928
+      ],
+      "id": "0719fa03-464a-4dec-a1f0-1eff149c6437",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a773231-4786-4c1c-9671-47ecbf84633f",
+              "name": "Email",
+              "value": "={{ $json.attendees[0].email }}",
+              "type": "string"
+            },
+            {
+              "id": "9f6d240d-f153-4cc2-a362-84692f132420",
+              "name": "organizer",
+              "value": "={{ $json.organizer }}",
+              "type": "object"
+            },
+            {
+              "id": "ffad8d15-bf99-43f3-a6e5-d0452b7386a0",
+              "name": "summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "63f95760-3585-4f78-bba4-34db0510f156",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "8e0c7e7b-b968-4a09-a58d-e00d326fd9a1",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "1563358e-1f26-4a26-8f88-f5cd798bc319",
+              "name": "Time_starting",
+              "value": "={{ $json.start }}",
+              "type": "object"
+            },
+            {
+              "id": "bc8b61f7-525a-4527-af5a-8e38a4688ee2",
+              "name": "Time_ending",
+              "value": "={{ $json.end }}",
+              "type": "object"
+            },
+            {
+              "id": "d8f1ca67-948d-4065-a3e3-73e242df02a6",
+              "name": "Link",
+              "value": "={{ $json.conferenceData.entryPoints[0].uri }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "20afddd1-98e7-4d02-b47e-02a267118a6b",
+      "name": "Extract Meeting Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -96,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"api_key\": \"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\", \"query\": $json.Email + \" company size revenue tech stack\", \"search_depth\": \"advanced\", \"max_results\": 5, \"include_answer\": true } }}",
+        "options": {}
+      },
+      "id": "feb3c25b-d8fd-488e-af1e-48bef090d5fc",
+      "name": "Enrich Lead with Tavily",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        128,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create a 1-page pre-call brief for this meeting:\n\nProspect: {{ $(\"Extract Meeting Data\").item.json.prospect_name }}\nEmail: {{ $(\"Extract Meeting Data\").item.json.prospect_email }}\nMeeting: {{ $(\"Extract Meeting Data\").item.json.meeting_name }}\nTime: {{ $(\"Extract Meeting Data\").item.json.meeting_start }}\n\nEnrichment Data:\n{{ $json.answer }}\n\nTop Results:\n{{ $json.results[0].content }}",
+        "options": {
+          "systemMessage": "You are a sales intelligence assistant. Create a concise 1-page pre-call brief.\n\nInclude:\n1. Company Overview (size, revenue, industry)\n2. Tech Stack (current tools they use)\n3. Key Decision Makers\n4. Potential Pain Points\n5. Recommended Talking Points\n6. Questions to Ask\n\nFormat as clean markdown. Be specific and actionable. Maximum 500 words."
+        }
+      },
+      "id": "3d360194-5a26-46c7-bea7-9a172da57a30",
+      "name": "Build Pre-Call Brief",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        352,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "zakeenkhann@gmail.com",
+          "mode": "list",
+          "cachedResultName": "zakeenkhann@gmail.com"
+        },
+        "start": "={{ $('Extract Meeting Data').item.json.Time_starting.dateTime }}",
+        "end": "={{ $('Extract Meeting Data').item.json.Time_ending.dateTime }}",
+        "additionalFields": {}
+      },
+      "id": "9ccf566a-8e78-4750-8703-61d486c62cae",
+      "name": "Add Brief to Google Calendar",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        752,
+        1136
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "kt5AcvzrzUU7pQ7D",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0A7E2LJ7EZ",
+          "mode": "list",
+          "cachedResultName": "all-zakeen"
+        },
+        "text": "=New meeting scheduled with {{ $json.organizer.email }}\n\nSummary: {{ $('Extract Meeting Data').item.json.summary }}\n\nDescription: {{ $('Extract Meeting Data').item.json.description }}\n\nStatus: {{ $('Extract Meeting Data').item.json.status }}\n\n\nStart timing: {{ $('Extract Meeting Data').item.json.Time_starting.dateTime }}\n\nend timing: {{ $('Extract Meeting Data').item.json.Time_ending.dateTime }}\n\nLink: {{ $('Extract Meeting Data').item.json.Link }}",
+        "otherOptions": {}
+      },
+      "id": "fdc695b8-1665-4933-9c21-900e187fe69d",
+      "name": "Notify Sales Rep (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        1056,
+        1136
+      ],
+      "webhookId": "d4d46adf-b8b4-4083-be58-d62c010432ec",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "Uxhptjz8lyuqgQTA",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "=zakeenkhann@gmail.com",
+        "subject": "=Confirmed: {{ $(\"Extract Meeting Data\").item.json.meeting_name }}",
+        "message": "=Hi {{ $json.message.text }},\n\nThank you for scheduling a meeting with us!\n\n<strong>Meeting Details:</strong><br>\n📅 {{ $(\"Extract Meeting Data\").item.json.meeting_name }}<br>\n🕐 {{ $(\"Extract Meeting Data\").item.json.meeting_start }}<br>\n\nWe're looking forward to discussing how Invogue Solution can help your business with lead generation and automation.\n\nIf you need to reschedule, please let us know.\n\nBest regards,<br>\nInvogue Solution Team",
+        "options": {}
+      },
+      "id": "1464f57b-5ba6-4e55-a959-d6c164a84de8",
+      "name": "Send Confirmation Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1344,
+        1136
+      ],
+      "webhookId": "ccefe5a0-6a94-4a9d-a92c-fa2abaa980aa",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZkoCBOV0fUnVXDRF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{ $('Extract Meeting Data').item.json.Time_starting.dateTime }}"
+      },
+      "id": "0b39d5da-3d46-4d62-bcb9-5e9bab190435",
+      "name": "Wait for Call Completion",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1632,
+        1136
+      ],
+      "webhookId": "2c7ed669-37ca-4c30-89aa-00ff95ad5083"
+    },
+    {
+      "parameters": {
+        "sendTo": "=zakeenkhann@gmail.com",
+        "subject": "=Great speaking with you - Next Steps",
+        "message": "=Hi {{ $('Add Brief to Google Calendar').item.json.organizer.email }},\n\nThank you for taking the time to speak with us today about {{ $('Extract Meeting Data').item.json.summary }}.\n\n<strong>Key Takeaways:</strong><br>\n• We discussed your current lead generation challenges<br>\n• Reviewed automation opportunities with your existing tech stack<br>\n• Identified potential ROI improvements<br>\n\n<strong>Next Steps:</strong><br>\n1. We'll prepare a custom proposal based on our discussion<br>\n2. Schedule a follow-up demo (if applicable)<br>\n3. Answer any additional questions you may have<br>\n\nI'll send over the proposal within 2 business days. In the meantime, feel free to reach out if you have any questions.<br>\n\nLooking forward to working together!<br>\n\nBest regards,<br>\nInvogue Solution Team",
+        "options": {}
+      },
+      "id": "26e3a19e-b691-4c7b-b61d-d97848685acc",
+      "name": "Post-Call Follow-Up Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1840,
+        1136
+      ],
+      "webhookId": "68fb6054-f089-45eb-a14a-d86eed151003",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZkoCBOV0fUnVXDRF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        352,
+        1360
+      ],
+      "id": "c5a8811e-c135-4b6e-bc50-01e144ce8149",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Mo5SW1ZfjuAjJE7w",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Find Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit final data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Discard Low score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Cold Reached out AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Cold Reached out AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Cold Reached out AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Reply": {
+      "main": [
+        [
+          {
+            "node": "Check Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Reply": {
+      "main": [
+        [
+          {
+            "node": "Book Call",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Followup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit conacts": {
+      "main": [
+        [
+          {
+            "node": "Lead Scripting Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FInd contact": {
+      "main": [
+        [
+          {
+            "node": "Edit conacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Company": {
+      "main": [
+        [
+          {
+            "node": "FInd contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Scripting Agent": {
+      "main": [
+        [
+          {
+            "node": "Convert into Json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cold Reached out AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Lead Scripting Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert into Json": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit final data": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book Call": {
+      "main": [
+        []
+      ]
+    },
+    "Google Calendar Trigger": {
+      "main": [
+        [
+          {
+            "node": "Extract Meeting Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Meeting Data": {
+      "main": [
+        [
+          {
+            "node": "Enrich Lead with Tavily",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Lead with Tavily": {
+      "main": [
+        [
+          {
+            "node": "Build Pre-Call Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Pre-Call Brief": {
+      "main": [
+        [
+          {
+            "node": "Add Brief to Google Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Brief to Google Calendar": {
+      "main": [
+        [
+          {
+            "node": "Notify Sales Rep (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Sales Rep (Slack)": {
+      "main": [
+        [
+          {
+            "node": "Send Confirmation Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Confirmation Email": {
+      "main": [
+        [
+          {
+            "node": "Wait for Call Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Call Completion": {
+      "main": [
+        [
+          {
+            "node": "Post-Call Follow-Up Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post-Call Follow-Up Email": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Build Pre-Call Brief",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "dc1911e8-7846-4b2b-a64b-6472fe99b9c4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "93986980719730036de7d7451f697b4d0eb23114c39a675fcd89105ebd6e2752"
+  },
+  "id": "TnJf1ZpfOqeaAaFZ",
+  "tags": []
+}
