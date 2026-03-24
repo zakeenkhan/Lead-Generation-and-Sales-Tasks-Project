@@ -1,4 +1,6 @@
-# Lead Generation and Sales Tasks Automation
+# Lead Generation and Sales Tasks Automation N8N
+
+![Main Workflow](Sale.JPG)
 
 An intelligent N8N workflow automation system designed to streamline lead generation, qualification, and sales processes for Pakistani B2B software companies.
 
