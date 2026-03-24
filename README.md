@@ -1,6 +1,5 @@
 # Lead Generation and Sales Tasks Automation N8N
 
-![Main Workflow](Sale.JPG)
 
 An intelligent N8N workflow automation system designed to streamline lead generation, qualification, and sales processes for Pakistani B2B software companies.
 
@@ -19,6 +18,9 @@ This automated system finds potential business customers in Pakistan, scores how
 - **Team Notifications**: Sends updates via Slack and email
 - **Data Storage**: Saves all information in Airtable
 
+![Main Workflow](Sale.JPG)
+
+
 ## 🔄 The Three Main Workflows
 
 ### 1. Finding & Scoring Leads
@@ -26,7 +28,7 @@ This automated system finds potential business customers in Pakistan, scores how
 **What it does**: Automatically finds and scores potential customers
 
 **How it works**:
-1. **Schedule Trigger** → Starts every 20 seconds
+1. **Schedule Trigger** → Starts every 1 hrs
 2. **Find Company** → Searches for "B2B Software companies in pakistan contact and emails"
 3. **Find Contact** → Extracts emails, phones, and company info
 4. **Edit Contacts** → Organizes the data
@@ -119,23 +121,6 @@ This automated system finds potential business customers in Pakistan, scores how
 - **Web Scraping**: Company information extraction
 - **Email Parsing**: Response monitoring
 - **Calendar Events**: Meeting scheduling
-
-## 📊 Workflow Screenshots
-
-### Lead Generation Interface
-![Company Data](CompanyData.JPG)
-
-### Email Automation
-![Email Sending](Email.JPG)
-![Email Confirmation](Email_confirmation.JPG)
-![Email Data Storage](SaveEmaildata.JPG)
-
-### Meeting Management
-![Google Calendar Integration](GoogleCalander.JPG)
-
-### Sales Notifications
-![Slack Integration](slack.JPG)
-![Sales Pipeline](Sale.JPG)
 
 ## 🎯 Business Impact
 
